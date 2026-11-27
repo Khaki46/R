@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="우리 학교 독서 생활 플랫폼 READ:ON">
+<meta name="theme-color" content="#172b35">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>READ:ON | 우리 학교 독서 플랫폼</title>
+<style>
+:root{--ink:#20343d;--muted:#71818a;--line:#e3e9e9;--paper:#f5f8f7;--white:#fff;--teal:#397d78;--pale:#e8f2ef;--gold:#c79c52;--shadow:0 12px 32px #20343d0c}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,"Noto Sans KR",system-ui,sans-serif;line-height:1.55}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.top{background:#172b35;color:white;padding:26px max(22px,calc((100% - 1050px)/2)) 24px}
+.brand{font-size:26px;font-weight:850;letter-spacing:-1px}.brand span{color:#8cc3b4}.tagline{color:#c5d4d5;font-size:13px;margin-top:3px}
+.wrap{max-width:1050px;margin:auto;padding:22px}
+.nav{display:flex;gap:8px;overflow:auto;padding:0 0 14px;margin-bottom:18px}
+.nav button{border:1px solid var(--line);background:white;color:var(--muted);border-radius:12px;padding:10px 16px;white-space:nowrap;font-size:14px}
+.nav button.active{background:var(--ink);border-color:var(--ink);color:white}
+h1{font-size:25px;letter-spacing:-.7px;margin:0 0 5px}h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:20px 0 10px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.panel,.card,.stat{background:var(--white);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+.panel{padding:20px;margin-bottom:16px}.stat{padding:17px}.stat small{display:block;color:var(--muted);font-size:12px}.stat strong{font-size:25px;display:block;margin-top:5px}
+.card{padding:16px;text-align:left;width:100%;color:inherit;display:block;transition:.15s}.card:hover{transform:translateY(-2px);border-color:#9abbb2}
+.cardtitle{font-weight:750}.muted{color:var(--muted);font-size:13px}.pill{display:inline-block;border-radius:30px;padding:4px 9px;background:var(--pale);color:#39736d;font-size:11px;font-weight:700}
+.bookrow{display:flex;gap:14px;align-items:center}.cover{width:48px;height:66px;border-radius:5px 9px 9px 5px;color:white;display:flex;align-items:center;justify-content:center;text-align:center;padding:4px;font-size:11px;font-weight:800;box-shadow:3px 3px 7px #0002;flex:none}
+.btn{background:var(--teal);color:white;border:0;border-radius:10px;padding:10px 15px;font-weight:700;font-size:13px}.btn.secondary{background:white;color:var(--ink);border:1px solid var(--line)}
+input,textarea,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);margin:5px 0 12px}
+label{font-size:13px;font-weight:700}.bar{height:9px;background:#edf1f0;border-radius:20px;overflow:hidden;margin:7px 0 14px}.bar i{display:block;height:100%;background:var(--teal);border-radius:20px}
+.detail{background:white;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:var(--shadow)}
+.back{border:0;background:none;color:var(--muted);padding:0;margin-bottom:16px;font-size:13px}
+.detail h1{margin-bottom:7px}.detailbody{white-space:pre-line;line-height:1.9;margin:20px 0}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center;font-size:12px}.calendar div{padding:9px 2px;border-radius:9px}.calendar .day{color:var(--muted)}.calendar .marked{background:var(--pale);font-weight:800;color:var(--teal)}
+.notice{font-size:12px;color:var(--muted);margin:24px 0 10px;border-top:1px solid var(--line);padding-top:14px}
+.empty{padding:22px;text-align:center;color:var(--muted);font-size:14px}
+@media(max-width:620px){.wrap{padding:17px}.top{padding:22px 18px}.grid{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:21px}.detail{padding:18px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand">READ:<span>ON</span></div><div class="tagline">우리 학교 독서 생활 플랫폼</div></header>
+<div class="wrap">
+<nav class="nav" aria-label="주요 메뉴">
+<button class="active" data-page="loans">대출 도서</button><button data-page="square">독서 광장</button><button data-page="library">학교도서관</button><button data-page="create">창작 공간</button><button data-page="my">나의 독서 기록</button><button data-page="admin">관리자 편집</button>
+</nav>
+<main id="app"></main>
+<p class="notice">READ:ON은 학교 독서 플랫폼의 시제품입니다. 도서·대출·통계 정보는 예시이며 실제 학교 도서관 시스템과 연결되어 있지 않습니다. 작성한 독서 기록은 현재 브라우저에 저장되지 않습니다.</p>
+</div>
+<script>
+const $=s=>document.querySelector(s), app=$("#app");
+let books=[
+{title:"아몬드",author:"손원평",publisher:"창비",year:"2017",genre:"소설",color:"#557b83",status:"대출 중",desc:"감정을 잘 느끼지 못하는 소년 윤재가 여러 사람을 만나며 변화하는 이야기입니다. 타인을 이해한다는 것이 무엇인지 생각해 볼 수 있습니다."},
+{title:"모순",author:"양귀자",publisher:"쓰다",year:"2013",genre:"소설",color:"#9b755d",status:"대출 가능",desc:"서로 다른 삶의 모습을 통해 인생의 모순과 선택을 생각하게 하는 소설입니다."},
+{title:"어린 왕자",author:"앙투안 드 생텍쥐페리",publisher:"열린책들",year:"1943",genre:"문학",color:"#b69b55",status:"대출 가능",desc:"어린 왕자와 여러 존재의 만남을 통해 관계와 삶의 의미를 돌아보는 작품입니다."},
+{title:"팩트풀니스",author:"한스 로슬링",publisher:"김영사",year:"2019",genre:"인문",color:"#657d9a",status:"대출 중",desc:"세상을 바라보는 우리의 생각과 실제 데이터 사이의 차이를 살펴보는 책입니다."},
+{title:"달러구트 꿈 백화점",author:"이미예",publisher:"팩토리나인",year:"2020",genre:"소설",color:"#87729c",status:"대출 가능",desc:"잠든 사람들에게 꿈을 판매하는 백화점을 배경으로 한 판타지 소설입니다."}
+];
+let page="loans",detail=null,requests=[],posts=[
+{title:"창문 너머의 계절",writer:"2학년 학생",type:"수필",body:"사람들은 계절이 바뀌는 것을 쉽게 알아차립니다. 나무에 꽃이 피면 봄이 왔다고 말하고, 햇볕이 뜨거워지면 여름이 왔다고 말합니다. 하지만 마음의 계절은 언제 바뀌는 것일까요?",comments:2},
+{title:"비 오는 날의 도서관",writer:"국어 선생님",type:"짧은 글",body:"빗소리가 창문을 두드리는 날이면 책장 사이의 공기도 조금 느리게 흐르는 듯합니다.",comments:5},
+{title:"낡은 연필",writer:"1학년 학생",type:"시",body:"짧아진 연필 끝에\n아직 쓰지 못한 말들이\n조용히 남아 있다.",comments:1}
+],records=[
+{title:"아몬드",author:"손원평",status:"완독",date:"11월 20일",note:"감정을 이해한다는 것은 무엇일까?\n기억에 남는 문장이나 생각을 적어 보세요."},
+{title:"모순",author:"양귀자",status:"읽는 중",date:"11월 24일",note:"인물들의 선택과 삶의 모순에 대해 생각해 보기."}
+];
+
+// 로컬 저장소: 기록·게시글·희망 도서 신청 내역을 기기에 보관합니다.
+function loadSaved(key, fallback){
+  try {
+    const raw = localStorage.getItem("readon_" + key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch (_) { return fallback; }
+}
+function saveAll(){
+  try {
+    localStorage.setItem("readon_books", JSON.stringify(books));
+    localStorage.setItem("readon_records", JSON.stringify(records));
+    localStorage.setItem("readon_posts", JSON.stringify(posts));
+    localStorage.setItem("readon_requests", JSON.stringify(requests));
+  } catch (_) {
+    alert("저장 공간이 부족하거나 브라우저 저장이 차단되어 저장하지 못했어요.");
+  }
+}
+books = loadSaved("books", books);
+records = loadSaved("records", records);
+posts = loadSaved("posts", posts);
+requests = loadSaved("requests", requests);
+
+function go(p){page=p;detail=null;$(".nav").querySelectorAll("button").forEach(b=>b.classList.toggle("active",b.dataset.page===p));render()}
+function heading(t,s){return `<h1>${t}</h1><p class="sub">${s}</p>`}
+function card(t,s,tag,act){return `<button class="card" data-act="${act}"><div style="display:flex;justify-content:space-between;gap:10px"><span class="cardtitle">${t}</span>${tag?`<span class="pill">${tag}</span>`:""}</div><div class="muted" style="margin-top:7px">${s}</div></button>`}
+function bookCard(b){return `<button class="card" data-act="book:${b.title}"><div class="bookrow"><div class="cover" style="background:${b.color}">${b.title}</div><div><div class="cardtitle">${b.title}</div><div class="muted">${b.author}</div><span class="pill" style="margin-top:7px">${b.status}</span></div></div></button>`}
+function render(){
+if(detail){renderDetail();return}
+if(page==="loans")app.innerHTML=heading("현재 대출 도서","학교 도서관에서 빌린 책과 대출 이력을 확인해요.")+
+`<div class="stats"><div class="stat"><small>현재 대출</small><strong>2권</strong></div><div class="stat"><small>반납 예정</small><strong>12.02</strong></div><div class="stat"><small>이번 학기 대출</small><strong>18권</strong></div></div><h2>대출 중인 도서</h2><div class="grid">${bookCard(books[0])}${bookCard(books[3])}</div><h3>최근 대출 이력</h3>${card("어린 왕자","대출일 11월 3일 · 반납일 11월 17일","반납 완료","history")}`;
+if(page==="square")app.innerHTML=heading("우리 학교 독서 광장","친구들과 읽은 책과 독서 정보를 나누는 공간이에요.")+
+`<section class="panel"><h2>우리 학교의 독서 통계</h2>${[["소설·문학",45],["인문·사회",25],["과학·기술",18],["기타",12]].map(([n,v])=>`<div style="display:flex;justify-content:space-between;font-size:13px"><span>${n}</span><b>${v}%</b></div><div class="bar"><i style="width:${v}%"></i></div>`).join("")}<div class="muted">예시 통계 · 실제 대출 자료와 연동 시 갱신</div></section><h2>학생들의 추천 도서</h2><div class="grid">${books.slice(0,4).map(bookCard).join("")}</div><h2 style="margin-top:22px">오늘의 어휘 나눔</h2>${card("양가성","서로 반대되는 감정이나 태도를 동시에 가지는 성질.","어휘 카드","word:양가성")}${card("유추","이미 알고 있는 사실을 바탕으로 다른 일을 미루어 짐작하는 것.","어휘 카드","word:유추")}`;
+if(page==="library")app.innerHTML=heading("학교도서관","소장 도서를 검색하고, 학교에 없는 책은 구입을 신청해요.")+
+`<section class="panel"><label for="search">도서 검색</label><input id="search" placeholder="책 제목 또는 저자 검색"><div id="results" class="grid"></div></section><section class="panel"><h2>희망 도서 신청</h2><p class="muted">학교에 없는 책을 도서관에 신청할 수 있어요.</p><button class="btn" data-act="request">도서 구입 신청하기</button></section><h2>내 신청 현황</h2>${requests.length?requests.map(r=>card(r.title,r.reason,"검토 대기","request-status:"+r.title)).join(""):'<div class="empty">아직 신청한 도서가 없어요.</div>'}`;
+if(page==="create")app.innerHTML=heading("창작 공간","학생과 선생님이 직접 쓴 글을 올리고 서로 감상해요.")+
+`<button class="btn" data-act="write" style="margin-bottom:15px">＋ 새 글 작성</button><div class="grid">${posts.map((p,i)=>card(p.title,`${p.writer} · ${p.type} · 댓글 ${p.comments}개`,p.type,"post:"+i)).join("")}</div>`;
+if(page==="my")app.innerHTML=heading("나의 독서 기록","읽은 책과 날짜, 나만의 생각을 기록해요.")+
+`<section class="panel"><div style="display:flex;justify-content:space-between"><h2>2026년 11월</h2><span class="pill">이번 달 독서</span></div><div class="calendar">${["일","월","화","수","목","금","토"].map(x=>`<div class="day">${x}</div>`).join("")}${Array.from({length:35},(_,i)=>{let d=i-5;return `<div class="${d===20||d===24?"marked":""}">${d>0&&d<=30?d:""}${d===20||d===24?" ·":""}</div>`}).join("")}</div><p class="muted">표시된 날짜는 독서 활동을 기록한 날이에요.</p></section><div style="display:flex;justify-content:space-between;align-items:center;margin:20px 0 10px"><h2 style="margin:0">내 책장</h2><button class="btn" data-act="add-record">＋ 기록 추가</button></div><div class="grid">${records.map((r,i)=>card(r.title,`${r.author} · ${r.date}`,r.status,"record:"+i)).join("")}</div>`;
+
+if(page==="admin")app.innerHTML=heading("관리자 편집","READ:ON의 도서 정보와 HTML 코드를 직접 관리할 수 있어요.")+
+`<section class="panel"><h2>도서 관리</h2><p class="muted">새 책을 추가하거나 기존 도서 정보를 수정할 수 있어요. 변경 사항은 이 휴대폰 브라우저에 저장됩니다.</p>
+<div id="admin-books">${books.map((b,i)=>`<div class="card" style="margin-bottom:9px"><b>${b.title}</b><div class="muted">${b.author} · ${b.status}</div><button class="btn secondary" style="margin-top:9px" data-act="edit-book:${i}">수정</button> <button class="btn secondary" data-act="delete-book:${i}">삭제</button></div>`).join("")}</div>
+<button class="btn" data-act="add-book">＋ 도서 추가</button></section>
+<section class="panel"><h2>HTML 코드 편집</h2><p class="muted">아래에 현재 앱의 HTML 코드가 표시돼요. 코드를 수정한 뒤 파일로 내려받아 새 버전으로 배포할 수 있어요. 코드를 잘 모르면 이 부분은 건드리지 않아도 됩니다.</p>
+<button class="btn secondary" data-act="load-code">현재 코드 불러오기</button>
+<textarea id="source-code" rows="12" spellcheck="false" placeholder="현재 코드 불러오기를 누르면 HTML이 여기에 표시됩니다." style="font-family:monospace;font-size:11px;white-space:pre;overflow:auto"></textarea>
+<button class="btn" data-act="download-code">수정한 HTML 다운로드</button>
+</section>
+<section class="panel"><h2>데이터 안내</h2><p class="muted">독서 기록, 창작 글, 희망 도서 신청, 도서 수정 내용은 현재 기기에 저장됩니다. 다른 휴대폰이나 브라우저와 자동으로 공유되지는 않아요. 중요한 내용은 HTML 파일 또는 별도 메모로 백업해 주세요.</p></section>`;
+if(page==="library"){let input=$("#search");let update=()=>{let q=input.value.toLowerCase();let found=books.filter(b=>(b.title+b.author).toLowerCase().includes(q));$("#results").innerHTML=found.length?found.map(bookCard).join(""):'<div class="empty">검색 결과가 없어요. 희망 도서 신청을 이용해 보세요.</div>'};input.addEventListener("input",update);update()}
+}
+function detailWrap(t,s,body){app.innerHTML=`<section class="detail"><button class="back" data-act="back">← 목록으로</button><h1>${t}</h1><p class="muted">${s}</p>${body}</section>`}
+function renderDetail(){
+if(detail.startsWith("book:")){let b=books.find(x=>x.title===detail.slice(5));detailWrap(b.title,`${b.author} · ${b.publisher} · ${b.year}`,`<div class="bookrow" style="margin:24px 0"><div class="cover" style="width:68px;height:94px;background:${b.color}">${b.title}</div><div class="muted">분야: ${b.genre}<br>소장 상태: ${b.status}<br>위치: 자료실 예시 서가</div></div><h3>책 소개</h3><p class="detailbody">${b.desc}</p>`);return}
+if(detail==="history"){detailWrap("어린 왕자","앙투안 드 생텍쥐페리 · 대출 이력",`<p class="detailbody">대출일: 11월 3일<br>반납일: 11월 17일<br><span class="pill">반납 완료</span></p>`);return}
+if(detail.startsWith("word:")){let w=detail.slice(5),d=w==="양가성"?"한 대상이나 상황에 대해 서로 반대되는 감정이나 태도를 동시에 가지는 성질.":"이미 알고 있는 사실이나 원리를 바탕으로 다른 일을 미루어 짐작하는 것.";detailWrap(w,"독서 어휘 카드",`<h3>뜻</h3><p class="detailbody">${d}</p><h3>예문</h3><p>${w==="양가성"?"그 인물은 고향에 대한 양가적인 감정을 느꼈다.":"두 현상의 공통점을 유추하여 원인을 생각해 보았다."}</p>`);return}
+if(detail.startsWith("post:")){let p=posts[+detail.slice(5)];detailWrap(p.title,`${p.writer} · ${p.type}`,`<p class="detailbody">${p.body}</p><hr style="border:0;border-top:1px solid var(--line)"><h3>감상과 댓글</h3><p class="muted">이 글에 ${p.comments}개의 댓글이 있어요. 시제품에서는 댓글 작성 기능을 제공하지 않습니다.</p>`);return}
+if(detail.startsWith("record:")){let r=records[+detail.slice(7)];detailWrap(r.title,`${r.author} · ${r.status}`,`<p class="muted">기록 날짜: ${r.date}</p><h3>나의 독서 메모</h3><p class="detailbody">${r.note||"아직 메모가 없어요."}</p><button class="btn" data-act="edit-record:${+detail.slice(7)}">메모 수정</button>`);return}
+if(detail.startsWith("request-status:")){let r=requests.find(x=>x.title===detail.slice(15));detailWrap(r.title,"희망 도서 신청 현황",`<p class="detailbody">신청 사유: ${r.reason}<br><span class="pill">검토 대기</span></p><p class="muted">도서 구입 여부는 학교 도서관의 검토 후 결정돼요.</p>`)}
+}
+function form(title,fields,submit,done){detailWrap(title,"내용을 입력한 뒤 제출해 주세요.",`<form id="form">${fields}<button class="btn" type="submit">${submit}</button></form>`);$("#form").addEventListener("submit",e=>{e.preventDefault();done(new FormData(e.target))})}
+document.addEventListener("click",e=>{let b=e.target.closest("[data-page]");if(b){go(b.dataset.page);return}b=e.target.closest("[data-act]");if(!b)return;let a=b.dataset.act;if(a==="back"){detail=null;render();return}
+if(a.startsWith("book:")||a==="history"||a.startsWith("word:")||a.startsWith("post:")||a.startsWith("record:")||a.startsWith("request-status:")){detail=a;renderDetail();return}
+if(a==="request")form("희망 도서 신청",`<label>책 제목<input name="title" required placeholder="신청할 책 제목"></label><label>저자<input name="author" placeholder="저자 이름"></label><label>신청 이유<textarea name="reason" required rows="4" placeholder="학교 도서관에 필요한 이유"></textarea></label>`,"신청 제출",f=>{requests.push({title:f.get("title"),reason:f.get("reason")});saveAll();detail=null;render()});
+if(a==="write")form("새 글 작성",`<label>글 제목<input name="title" required></label><label>글 종류<select name="type"><option>시</option><option>소설</option><option>수필</option><option>비평</option><option>기타</option></select></label><label>작성자 표시명<input name="writer" placeholder="예: 2학년 학생" required></label><label>내용<textarea name="body" rows="7" required></textarea></label>`,"글 올리기",f=>{posts.unshift({title:f.get("title"),type:f.get("type"),writer:f.get("writer"),body:f.get("body"),comments:0});saveAll();detail=null;render()});
+if(a==="add-record")form("독서 기록 추가",`<label>책 제목<input name="title" required></label><label>저자<input name="author"></label><label>읽기 상태<select name="status"><option>읽고 싶은 책</option><option>읽는 중</option><option>완독</option></select></label><label>기록 날짜<input name="date" placeholder="예: 11월 27일"></label><label>독서 메모<textarea name="note" rows="4" placeholder="느낀 점이나 기억에 남는 문장"></textarea></label>`,"기록 저장",f=>{records.unshift(Object.fromEntries(["title","author","status","date","note"].map(k=>[k,f.get(k)])));saveAll();detail=null;render()});
+if(a.startsWith("edit-record:")){let i=+a.split(":")[1],r=records[i];form("독서 메모 수정",`<label>메모<textarea name="note" rows="6">${r.note}</textarea></label>`,"저장",f=>{r.note=f.get("note");saveAll();detail="record:"+i;renderDetail()})}
+
+if(a==="add-book")form("도서 추가",`<label>책 제목<input name="title" required></label><label>저자<input name="author" required></label><label>출판사<input name="publisher"></label><label>출판 연도<input name="year"></label><label>분야<input name="genre" value="문학"></label><label>대출 상태<select name="status"><option>대출 가능</option><option>대출 중</option></select></label><label>책 소개<textarea name="desc" rows="4"></textarea></label>`,"도서 저장",f=>{books.push({title:f.get("title"),author:f.get("author"),publisher:f.get("publisher"),year:f.get("year"),genre:f.get("genre"),status:f.get("status"),desc:f.get("desc"),color:"#397d78"});saveAll();detail=null;render()});
+if(a.startsWith("edit-book:")){let i=+a.split(":")[1],b=books[i];form("도서 정보 수정",`<label>책 제목<input name="title" value="${b.title}" required></label><label>저자<input name="author" value="${b.author}" required></label><label>출판사<input name="publisher" value="${b.publisher||""}"></label><label>출판 연도<input name="year" value="${b.year||""}"></label><label>분야<input name="genre" value="${b.genre||""}"></label><label>대출 상태<select name="status"><option ${b.status==="대출 가능"?"selected":""}>대출 가능</option><option ${b.status==="대출 중"?"selected":""}>대출 중</option></select></label><label>책 소개<textarea name="desc" rows="4">${b.desc||""}</textarea></label>`,"수정 저장",f=>{Object.assign(b,{title:f.get("title"),author:f.get("author"),publisher:f.get("publisher"),year:f.get("year"),genre:f.get("genre"),status:f.get("status"),desc:f.get("desc")});saveAll();detail=null;render()})}
+if(a.startsWith("delete-book:")){let i=+a.split(":")[1];if(confirm("이 도서를 삭제할까요?")){books.splice(i,1);saveAll();render()}}
+if(a==="load-code"){let area=$("#source-code");if(area)area.value="<!doctype html>\\n"+document.documentElement.outerHTML; }
+if(a==="download-code"){let area=$("#source-code");if(!area||!area.value.trim()){alert("먼저 현재 코드 불러오기를 눌러 주세요.");return;}let blob=new Blob([area.value],{type:"text/html;charset=utf-8"});let url=URL.createObjectURL(blob);let link=document.createElement("a");link.href=url;link.download="READ_ON_edited.html";link.click();URL.revokeObjectURL(url);}
+});
+// 설치형 앱 및 오프라인 지원
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js").catch(() => {});
+  });
+}
+go("loans");
+</script>
+</body></html>
